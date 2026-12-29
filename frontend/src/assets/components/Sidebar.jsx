@@ -1,5 +1,7 @@
 ﻿import React, { useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { IoLogOutSharp } from "react-icons/io5";
+
 
 
 const Sidebar = () => {
@@ -12,11 +14,13 @@ const Sidebar = () => {
 
   return (
     <div className='fixed inset-y-0 left-0 z-50 flex h-screen w-72 flex-col overflow-y-auto border-r border-base-300 bg-base-200 p-5'>
-      <div className='flex shrink-0 items-center justify-between border-b border-base-300 pb-4'>
-        <h1 className=' text-3xl font-bold tracking-tight text-center justify-center self-center'>Logo</h1>
+        <div className='flex flex-row justify-between border-b border-base-300 p-3'>
+          <h1 className=' text-3xl font-bold tracking-tight text-center justify-center self-center'>LOGO</h1>
+          <IoLogOutSharp className='self-center items-center' color='red' size={20}/>
       </div>
 
       <ul className='menu mt-4 w-full gap-2 p-0 text-lg [&_summary]:rounded-lg [&_summary]:px-4 [&_summary]:py-3 [&_summary]:font-semibold [&_a]:rounded-lg [&_a]:px-4 [&_a]:py-2.5 [&_a]:text-base [&_a.active]:bg-primary [&_a.active]:font-medium [&_a.active]:text-primary-content'>
+        <summary className='border mb-1 hover:bg-base-300 hover:cursor-pointer active:bg-black active:text-white transition-all' onClick={(event) => toggleMenu(event, 'menu-0')}>Dashboard</summary>
         <li>
           <details open={openMenu === 'menu-1'}>
             <summary className='border mb-1' onClick={(event) => toggleMenu(event, 'menu-1')}>Admin</summary>
