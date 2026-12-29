@@ -7,11 +7,10 @@ const Navbar = () => {
 
   return (
     <nav className="navbar bg-base-100 border-b border-base-300 px-4 md:px-6 min-h-16">
-      <div className="navbar-start gap-2">
+      <div className="navbar-start gap-2 ml-20">
         <NavLink to={isAdmin ? "/admin/index" : "/"} className="text-xl font-bold text-primary">
-          Payroll
+          Logo
         </NavLink>
-        {isAdmin && <span className="badge badge-outline badge-sm hidden sm:inline-flex">Admin</span>}
       </div>
 
       {!isAdmin && (
@@ -24,15 +23,9 @@ const Navbar = () => {
 
       <div className="navbar-end gap-2">
         {isAdmin ? (
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 mr-25">
             <div className="text-right hidden sm:block">
-              <p className="text-sm font-medium leading-tight">Admin User</p>
-              <p className="text-xs text-base-content/60">Administrator</p>
-            </div>
-            <div className="avatar placeholder">
-              <div className="bg-primary text-primary-content w-9 rounded-full">
-                <span className="text-sm">A</span>
-              </div>
+              <p className="text-xs text-base-content/60">Administrator Page</p>
             </div>
           </div>
         ) : (
