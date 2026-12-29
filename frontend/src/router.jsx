@@ -4,7 +4,9 @@ import RootLayout from "./assets/layout/RootLayout";
 import ErrorBoundary from "./assets/ErrorBoundary";
 import App from './App.jsx'
 import Login from "./assets/pages/Login.jsx";
-import Index from "./assets/pages/Index.jsx";
+import Index from "./assets/pages/admin/Index.jsx";
+import AdminLayout from "./assets/layout/AdminLayout.jsx";
+import Employees from "./assets/pages/admin/Employees.jsx";
 
 const router = createBrowserRouter([
   {
@@ -18,11 +20,21 @@ const router = createBrowserRouter([
             path: "/",
             element: <Login />,
           },
+        ],
+      },
+      {
+        path : '/admin',
+        element: <AdminLayout/>,
+        children: [
           {
             path: '/admin/index',
             element: <Index/>
+          },
+          {
+            path: '/admin/employees',
+            element: <Employees/>
           }
-        ],
+        ]
       },
     ],
   },
