@@ -5,6 +5,7 @@ import { configDotenv } from "dotenv";
 import { userRoutes } from "./routes/userRoutes.js";
 import { db } from "./db.js";
 import { authRoutes } from "./routes/authRoutes.js";
+import { employeeRouter } from "./routes/employeeRoutes.js";
 
 configDotenv();
 
@@ -18,6 +19,7 @@ app.use(cors());
 // ROUTES
 app.use("/api/auth/users", userRoutes);
 app.use("/api/auth", authRoutes)
+app.use("/api/auth/employees", employeeRouter)
 
 async function connectDb() {
   try {

@@ -1,7 +1,7 @@
 import React from "react";
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "./assets/layout/RootLayout";
-import ErrorBoundary from "./assets/ErrorBoundary";
+import ErrorBoundary from "./assets/pages/ErrorBoundary.jsx";
 import App from './App.jsx'
 import Login from "./assets/pages/Login.jsx";
 import Index from "./assets/pages/admin/Index.jsx";
