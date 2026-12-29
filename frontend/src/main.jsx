@@ -6,8 +6,6 @@ import router from './router.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <div className='p-5'>
       <RouterProvider router={router}/>
-    </div>
   </StrictMode>,
 )

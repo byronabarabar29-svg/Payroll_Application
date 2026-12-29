@@ -81,7 +81,7 @@ const Login = () => {
             />
           </div>
 
-          <button
+          {/* <button
             type="submit"
             className="btn btn-primary w-full mt-2"
             disabled={loading}
@@ -90,8 +90,10 @@ const Login = () => {
               <span className="loading loading-spinner loading-sm"></span>
             )}
             {loading ? "Logging in…" : "Log in"}
-          </button>
+          </button> */}
         </form>
+
+        <button className="btn btn-primary" onClick={() => navigate('/admin/index')}>Login</button>
       </div>
     </div>
   );

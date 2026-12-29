@@ -19,7 +19,7 @@ const router = createBrowserRouter([
             element: <Login />,
           },
           {
-            path: '/index',
+            path: '/admin/index',
             element: <Index/>
           }
         ],
