@@ -4,6 +4,7 @@ import cors from "cors";
 import { configDotenv } from "dotenv";
 import { userRoutes } from "./routes/userRoutes.js";
 import { db } from "./db.js";
+import { authRoutes } from "./routes/authRoutes.js";
 
 configDotenv();
 
@@ -15,7 +16,8 @@ app.use(helmet());
 app.use(cors());
 
 // ROUTES
-app.use("/api/users", userRoutes);
+app.use("/api/auth/users", userRoutes);
+app.use("/api/auth", authRoutes)
 
 async function connectDb() {
   try {

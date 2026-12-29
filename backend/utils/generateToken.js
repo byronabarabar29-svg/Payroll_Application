@@ -13,7 +13,7 @@ export const generateAccesToken = (user) => {
   );
 };
 
-export const generateRefrestToken = (user) => {
+export const generateRefreshtToken = (user) => {
   return jwt.sign(
     {
       id: user.id,

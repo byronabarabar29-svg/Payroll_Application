@@ -2,8 +2,9 @@ import { db } from "../db.js";
 import bcrypt from "bcrypt";
 import {
   generateAccesToken,
-  generateRefrestToken,
-} from "../utils/generateToken";
+  generateRefreshtToken,
+} from "../utils/generateToken.js";
+import jwt from "jsonwebtoken";
 
 const cookieOptions = {
   httpOnly: true,
@@ -23,12 +24,16 @@ export const login = async (req, res) => {
     const [rows] = await db.query(
       "SELECT * FROM users WHERE username = LIMIT 1",
     );
-    const user = rows[0];
 
+    const user = rows[0];
     const isMatch = bcrypt.compare(password, user.password);
 
+    if (!isMatch) {
+      return res.status(404).json({ message: "Invalid Credentials" });
+    }
+
     const accesToken = generateAccesToken(user);
-    const refreshToken = generateRefrestToken(user);
+    const refreshToken = generateRefreshtToken(user);
 
     res.cookie("refreshToken", refreshToken, {
       ...cookieOptions,
@@ -46,3 +51,39 @@ export const login = async (req, res) => {
   }
 };
 
+export const refresh = async (req, res) => {
+  try {
+    const refreshToken = req.cookies.refreshToken;
+
+    // IMplement a check if token does exist
+    if(!refreshToken){
+      return res.status(401).json({
+        message : "Refresh Token isn't found"
+      })
+    }
+
+    // Verify against .env token
+    const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
+
+    const [rows] = await db.query("SELECT * FROM users WHERE id = ? LIMIT 1", [
+      decoded.id,
+    ]);
+
+    const user = rows[0]
+
+    const accesToken = generateAccesToken(user);
+
+    return res.status(200).json({
+      accesToken,
+      user: publicUser(user),
+    });
+  } catch (error) {
+    return res.status(401).json({ message: "Invalid token" });
+  }
+};
+
+export const logout = async (req,res) =>{
+  res.clearCookie("refreshToken", cookieOptions)
+
+  return res.status(200).json({message : "Logout Successfully", statusCode: 200})
+}
